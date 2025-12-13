@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JobYaari – Government Jobs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+body {
+    background: #f5f7fb;
+    color: #222;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: #fff;
+    border-bottom: 3px solid #0d4fdc;
+}
+.header-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo-box {
+    background: #0d4fdc;
+    color: #fff;
+    font-weight: bold;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+.logo span {
+    font-size: 22px;
+    font-weight: 600;
+    color: #0d4fdc;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+nav ul li {
+    font-weight: 500;
+    cursor: pointer;
+}
+nav ul li.dropdown::after {
+    content: " ▼";
+    font-size: 12px;
+}
+.subscribe-btn {
+    background: #0d4fdc;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+}
+
+/* ===== CATEGORY PILLS ===== */
+.category-bar {
+    background: #fff;
+    padding: 20px 10px;
+}
+.category-wrapper {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+}
+.pill {
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 16px;
+}
+.ssc { background:#e8f1ff; color:#1a4fdc; }
+.rail { background:#ffe8ec; color:#d92c4a; }
+.teach { background:#e9f7ec; color:#0f7a3a; }
+.police { background:#ffecd1; color:#c96a00; }
+.bank { background:#f2e9ff; color:#6b2bd9; }
+.nurse { background:#ffe9ee; color:#d82d4a; }
+
+/* ===== STATE BUTTONS ===== */
+.state-bar {
+    background: #f2f5ff;
+    padding: 18px 10px;
+}
+.state-wrapper {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.state {
+    background: #0d4fdc;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* ===== JOB CARDS ===== */
+.jobs-section {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+}
+.job-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    position: relative;
+}
+.job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.badge {
+    background: #eef2ff;
+    color: #333;
+    font-size: 13px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+.share {
+    font-size: 18px;
+    cursor: pointer;
+}
+.org {
+    font-weight: 700;
+    margin: 8px 0;
+    line-height: 1.4;
+}
+.meta {
+    font-size: 14px;
+    color: #555;
+    margin: 6px 0;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.tags {
+    margin-top: 8px;
+}
+.tag {
+    display: inline-block;
+    background: #f1f3f7;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin: 3px 4px 0 0;
+}
+.job-footer {
+    border-top: 1px solid #eee;
+    margin-top: 12px;
+    padding-top: 10px;
+    font-size: 13px;
+    color: #666;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    nav ul {
+        display: none;
+    }
+}
+
+
+/* ===== TOP JOB ACTION BAR ===== */
+.top-actions {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.dream-btn {
+    background: #08a0e9;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.right-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.premium-btn {
+    border: 1px solid #3bb54a;
+    color: #3bb54a;
+    background: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dropdown,
+.filter-btn,
+.sort-btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    background: #fff;
+    cursor: pointer;
+}
+
+/* SEARCH BOX */
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    padding: 9px 12px;
+    width: 180px;
+    font-size: 14px;
+}
+
+.search-btn {
+    background: #08a0e9;
+    border: none;
+    color: #fff;
+    padding: 9px 14px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .search-box input {
+        width: 140px;
+    }
+}
+
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <div class="header-container">
+        <div class="logo">
+            <div class="logo-box">JY</div>
+            <span>JobYaari</span>
+        </div>
+        <nav>
+            <ul>
+                <li>Home</li>
+                <li class="dropdown">Jobs</li>
+                <li>Blog</li>
+                <li class="dropdown">Tools</li>
+                <li>Category</li>
+                <li>Contact</li>
+            </ul>
+        </nav>
+        <button class="subscribe-btn">Subscribe</button>
+    </div>
+</header>
+
+<!-- ===== CATEGORY PILLS ===== -->
+<section class="category-bar">
+    <div class="category-wrapper">
+        <div class="pill ssc">Engineer</div>
+        <div class="pill rail">Science</div>
+        <div class="pill teach">Commerce</div>
+        <div class="pill police">Medical</div>
+        <div class="pill bank">Education</div>
+        <div class="pill nurse">Arts</div>
+    </div>
+</section>
+
+<!-- ===== STATE BUTTONS ===== -->
+<section class="state-bar">
+    <div class="state-wrapper">
+        <div class="state">Arunachal Pradesh</div>
+        <div class="state">Assam</div>
+        <div class="state">Bihar</div>
+        <div class="state">Chhattisgarh</div>
+        <div class="state">Goa</div>
+        <div class="state">Gujarat</div>
+        <div class="state">Haryana</div>
+        <div class="state">Himachal Pradesh</div>
+        <div class="state">Jharkhand</div>
+        <div class="state">Karnataka</div>
+        <div class="state">Kerala</div>
+        <div class="state">Madhya Pradesh</div>
+        <div class="state">Maharashtra</div>
+        <div class="state">Tamil Nadu</div>
+        <div class="state">Uttar Pradesh</div>
+        <div class="state">West Bengal</div>
+    </div>
+</section>
+
+<!-- ===== TOP JOB SEARCH & FILTER BAR ===== -->
+<div class="top-actions">
+
+    <button class="dream-btn">SSC JOBS</button>
+
+    <div class="right-actions">
+        <button class="premium-btn"> follow on WhatsApp</button>
+
+        <select class="dropdown">
+            <option>Graduate</option>
+            <option>Post Graduate</option>
+        </select>
+        <!-- SEARCH BOX (TOP RIGHT) -->
+        <div class="search-box">
+            <input type="text" placeholder="Search Jobs..." />
+            <button class="search-btn">🔍</button>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+<!-- ===== JOB CARDS ===== -->
+<section class="jobs-section">
+
+    <div class="job-card">
+        <div class="job-top">
+            <div>
+                <div class="badge">Project Assistant / Associate</div>
+                <div class="org">Indian Institute of Science Bangalore (IISC)</div>
+            </div>
+            <div class="share">🔗</div>
+        </div>
+        <div class="meta">
+            <span>₹ Check Notification</span>
+            <span>🎓 B.E/B.Tech</span>
+            <span>📍 Karnataka</span>
+        </div>
+        <div class="tags">
+            <span class="tag">Mechanical</span>
+            <span class="tag">Aerospace</span>
+        </div>
+        <div class="job-footer">
+            <span>Last Date: 31-12-2025</span>
+            <span>Posted 03/12/2025</span>
+        </div>
+    </div>
+
+    <div class="job-card">
+        <div class="job-top">
+            <div>
+                <div class="badge">Research Associate</div>
+                <div class="org">IIT Roorkee</div>
+            </div>
+            <div class="share">🔗</div>
+        </div>
+        <div class="meta">
+            <span>₹ 75,000</span>
+            <span>🎓 B.E/B.Tech</span>
+            <span>📍 Uttarakhand</span>
+        </div>
+        <div class="tags">
+            <span class="tag">Computer Science</span>
+            <span class="tag">IT</span>
+        </div>
+        <div class="job-footer">
+            <span>Last Date: 15-12-2025</span>
+            <span>Posted 03/12/2025</span>
+        </div>
+    </div>
+
+    <div class="job-card">
+        <div class="job-top">
+            <div>
+                <div class="badge">Deputy Secretary (IT)</div>
+                <div class="org">UPPSC</div>
+            </div>
+            <div class="share">🔗</div>
+        </div>
+        <div class="meta">
+            <span>₹ 15600 – 39100</span>
+            <span>🎓 B.E/B.Tech</span>
+            <span>📍 Uttar Pradesh</span>
+        </div>
+        <div class="tags">
+            <span class="tag">Computer Science</span>
+            <span class="tag">IT</span>
+        </div>
+        <div class="job-footer">
+            <span>Last Date: 22-12-2025</span>
+            <span>Posted 02/12/2025</span>
+        </div>
+    </div>
+    
+<div class="job-card">
+        <div class="job-top">
+            <div>
+                <div class="badge">Deputy Secretary (IT)</div>
+                <div class="org">UPPSC</div>
+            </div>
+            <div class="share">🔗</div>
+        </div>
+        <div class="meta">
+            <span>₹ 15600 – 39100</span>
+            <span>🎓 B.E/B.Tech</span>
+            <span>📍 Uttar Pradesh</span>
+        </div>
+        <div class="tags">
+            <span class="tag">Computer Science</span>
+            <span class="tag">IT</span>
+        </div>
+        <div class="job-footer">
+            <span>Last Date: 22-12-2025</span>
+            <span>Posted 02/12/2025</span>
+        </div>
+    </div>
+<div class="job-card">
+        <div class="job-top">
+            <div>
+                <div class="badge">Deputy Secretary (IT)</div>
+                <div class="org">UPPSC</div>
+            </div>
+            <div class="share">🔗</div>
+        </div>
+        <div class="meta">
+            <span>₹ 15600 – 39100</span>
+            <span>🎓 B.E/B.Tech</span>
+            <span>📍 Uttar Pradesh</span>
+        </div>
+        <div class="tags">
+            <span class="tag">Computer Science</span>
+            <span class="tag">IT</span>
+        </div>
+        <div class="job-footer">
+            <span>Last Date: 22-12-2025</span>
+            <span>Posted 02/12/2025</span>
+        </div>
+    </div>
+<div class="job-card">
+        <div class="job-top">
+            <div>
+                <div class="badge">Deputy Secretary (IT)</div>
+                <div class="org">UPPSC</div>
+            </div>
+            <div class="share">🔗</div>
+        </div>
+        <div class="meta">
+            <span>₹ 15600 – 39100</span>
+            <span>🎓 B.E/B.Tech</span>
+            <span>📍 Uttar Pradesh</span>
+        </div>
+        <div class="tags">
+            <span class="tag">Computer Science</span>
+            <span class="tag">IT</span>
+        </div>
+        <div class="job-footer">
+            <span>Last Date: 22-12-2025</span>
+            <span>Posted 02/12/2025</span>
+        </div>
+    </div>
+
+
+</section>
+
+
+
+<style>
+/* ===== FOOTER ===== */
+footer {
+    background: linear-gradient(180deg, #061a2f, #041224);
+    color: #fff;
+    padding: 50px 20px 0;
+    margin-top: 40px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+}
+
+.footer-box h3 {
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.footer-box p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #d1d9e6;
+}
+
+.footer-links {
+    list-style: none;
+}
+.footer-links li {
+    margin-bottom: 12px;
+}
+.footer-links a {
+    text-decoration: none;
+    color: #d1d9e6;
+    font-size: 15px;
+}
+.footer-links a:hover {
+    color: #4fa3ff;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    color: #061a2f;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* App Buttons */
+.app-buttons img {
+    width: 180px;
+    margin-bottom: 14px;
+    display: block;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin-top: 40px;
+    padding: 18px 0;
+    text-align: center;
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .footer-container {
+        text-align: center;
+    }
+    .social-icons {
+        justify-content: center;
+    }
+    .app-buttons img {
+        margin: 10px auto;
+    }
+}
+</style>
+
+<footer>
+    <div class="footer-container">
+
+        <!-- About -->
+        <div class="footer-box">
+            <h3>About Us</h3>
+            <p>
+                We provide latest job notifications, internships, admit cards,
+                exam alerts, and results to help students and job seekers stay updated.
+            </p>
+            <div class="social-icons">
+                <a href="#">f</a>
+                <a href="#">◎</a>
+                <a href="#">in</a>
+                <a href="#">▶</a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="#">Latest Jobs</a></li>
+                <li><a href="#">Internships</a></li>
+                <li><a href="#">Admit Cards</a></li>
+                <li><a href="#">Exam Results</a></li>
+                <li><a href="#">Government Jobs</a></li>
+                <li><a href="#">Private Jobs</a></li>
+            </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-box">
+            <h3>Support</h3>
+            <ul class="footer-links">
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="#">Refund Policy</a></li>
+            </ul>
+        </div>
+
+        <!-- App Download -->
+        <div class="footer-box">
+            <h3>Download Our App</h3>
+            <div class="app-buttons">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 JobYaari — All Rights Reserved.
+    </div>
+</footer>
+
+</body>
+</html>

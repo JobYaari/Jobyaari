@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway RRB Recruitment 2025 | JobPortal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Global Reset and Base Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        h3 {
+            font-size: 1.1em;
+            margin-top: 0;
+        }
+
+        /* Header Styles */
+        .main-header {
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+            padding: 10px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #1a73e8; /* Blue color for JobPortal */
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #555;
+            padding: 0 15px;
+            font-size: 0.95em;
+            transition: color 0.2s;
+        }
+
+        .main-nav .active {
+            color: #1a73e8;
+            border-bottom: 3px solid #1a73e8;
+            padding-bottom: 7px;
+        }
+
+        /* Main Layout */
+        .container {
+            display: flex;
+            width: 90%;
+            max-width: 1300px;
+            margin: 20px auto;
+            gap: 20px;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            padding: 15px;
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        .left-sidebar {
+            width: 20%;
+            background-color: #2c3e50; /* Dark blue/black */
+            color: #ecf0f1;
+        }
+
+        .left-sidebar h3 {
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .left-sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .left-sidebar li a {
+            display: block;
+            text-decoration: none;
+            color: #ecf0f1;
+            padding: 10px 0;
+            font-size: 0.95em;
+        }
+
+        .left-sidebar li a:hover {
+            background-color: #34495e;
+        }
+
+        /* Right Sidebar (Eligibility/Updates) */
+        .right-sidebar {
+            width: 25%;
+            background: none;
+            padding: 0; /* Remove default padding, content boxes handle it */
+        }
+
+        .eligibility-box {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .eligibility-box h3 {
+            color: #1a73e8;
+            margin-bottom: 15px;
+        }
+
+        .eligibility-box form label {
+            display: block;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: #777;
+            margin-top: 10px;
+        }
+
+        .eligibility-box form input, 
+        .eligibility-box form select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        .check-eligibility-btn {
+            width: 100%;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .latest-updates-box {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .latest-updates-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .latest-updates-box li {
+            margin-bottom: 15px;
+        }
+
+        .latest-updates-box .tag {
+            display: inline-block;
+            font-size: 0.7em;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-right: 5px;
+            color: white;
+        }
+
+        .tag.admit-card { background-color: #f39c12; }
+        .tag.result { background-color: #27ae60; }
+        .tag.job { background-color: #3498db; }
+
+        /* Main Content Styles */
+        .content {
+            width: 55%;
+        }
+
+        .job-notification-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .notification-header-blue {
+            background-color: #1a73e8;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .notification-header-blue .new-tag {
+            background-color: #f1c40f; /* Yellow */
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .whatsapp-btn, .telegram-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 15px 5px 0;
+        }
+
+        .whatsapp-btn {
+            background-color: #25d366;
+            color: white;
+        }
+
+        .telegram-btn {
+            background-color: #0088cc;
+            color: white;
+        }
+
+        .details-grid {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .card {
+            width: 50%;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .dates-card h3, .fee-card h3 {
+            color: #1a73e8;
+        }
+
+        .dates-card .highlight {
+            color: #e74c3c; /* Red for important date */
+            font-weight: bold;
+        }
+
+        .fee-card .note {
+            font-size: 0.8em;
+            color: #777;
+            margin-top: 10px;
+        }
+
+        /* Table Styles (Age Limit and Vacancy) */
+        .age-limit, .vacancy-details, .important-links {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #f7f7f7;
+            font-weight: bold;
+        }
+
+        .vacancy-table thead th {
+            background-color: #1a73e8;
+            color: white;
+        }
+
+        .posts-count {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        /* Important Links */
+        .link-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .link-item i {
+            color: #1a73e8;
+            margin-right: 10px;
+        }
+
+        .download-btn, .apply-btn, .site-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .download-btn { background-color: #3498db; }
+        .apply-btn { background-color: #2ecc71; }
+        .site-btn { 
+            background-color: #95a5a6; 
+            color: #333;
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: #fff;
+            border-top: 1px solid #eee;
+            padding: 20px 50px;
+            font-size: 0.9em;
+            color: #777;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-nav a {
+            text-decoration: none;
+            color: #777;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <i class="fa-solid fa-j"></i> JobYaari
+        </div>
+        <nav class="main-nav">
+            <a href="#">Home</a>
+            <a href="#" class="active">Latest Jobs</a>
+            <a href="#">Admit Card</a>
+            <a href="#">Results</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar left-sidebar">
+            <div class="announcements-menu">
+                <h3><i class="fa-solid fa-bullhorn"></i> ANNOUNCEMENTS</h3>
+                <ul>
+                    <li><a href="#"><i class="fa-regular fa-circle"></i> Latest Results</a></li>
+                    <li><a href="#"><i class="fa-regular fa-circle"></i> Admit Cards</a></li>
+                    <li><a href="#"><i class="fa-regular fa-circle"></i> Answer Keys</a></li>
+                    <li><a href="#"><i class="fa-regular fa-circle"></i> Cutoff Marks</a></li>
+                    <li><a href="#"><i class="fa-regular fa-circle"></i> Syllabus</a></li>
+                </ul>
+            </div>
+            <div class="tools-menu">
+                <h3>TOOLS</h3>
+                <ul>
+                    <li><a href="#">Image Resizer</a></li>
+                    <li><a href="#">Age Calculator</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <section class="job-notification-card">
+                <div class="notification-header-blue">
+                    <span class="new-tag">NEW NOTIFICATION</span>
+                    <h2>Railway RRB Recruitment 2025</h2>
+                    <div class="social-buttons">
+                        <button class="whatsapp-btn"><i class="fa-brands fa-whatsapp"></i> Join WhatsApp</button>
+                        <button class="telegram-btn"><i class="fa-brands fa-telegram"></i> Join Telegram</button>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="card dates-card">
+                        <h3><i class="fa-regular fa-calendar-days"></i> Important Dates</h3>
+                        <p>Application Begin: **12/01/2025**</p>
+                        <p class="highlight">Last Date to Apply: **15/02/2025**</p>
+                        <p>Exam Date: **Notified Soon**</p>
+                    </div>
+
+                    <div class="card fee-card">
+                        <h3><i class="fa-solid fa-indian-rupee-sign"></i> Application Fee</h3>
+                        <p>Gen / OBC / EWS: **₹500/-**</p>
+                        <p>SC / ST / PH: **₹250/-**</p>
+                        <p class="note">*Payment via Debit/Credit Card, Net Banking or UPI only.</p>
+                    </div>
+                </div>
+
+                <section class="age-limit">
+                    <h3>Age Limit (as on 01/01/2025)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CRITERION</th>
+                                <th>DETAILS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Minimum Age</td>
+                                <td>18 Years</td>
+                            </tr>
+                            <tr>
+                                <td>Maximum Age</td>
+                                <td>33 Years</td>
+                            </tr>
+                            <tr>
+                                <td>Relaxation</td>
+                                <td>OBC- 3 Yrs | SC/ST- 5 Yrs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="vacancy-details">
+                    <h3>Vacancy Details</h3>
+                    <table class="vacancy-table">
+                        <thead>
+                            <tr>
+                                <th>POST NAME</th>
+                                <th>TOTAL POST</th>
+                                <th>ELIGIBILITY</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Assistant Loco Pilot</td>
+                                <td><span class="posts-count">5,986</span></td>
+                                <td>Matriculation + ITI in related trade OR Diploma in Engineering.</td>
+                            </tr>
+                            <tr>
+                                <td>Technician Gr III</td>
+                                <td><span class="posts-count">1,000</span></td>
+                                <td>10+2 with Physics & Math OR Class 10th with ITI.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="important-links">
+                    <h3>Important Links</h3>
+                    <div class="link-item">
+                        <i class="fa-solid fa-download"></i> Download Notification PDF
+                        <button class="download-btn"><i class="fa-solid fa-download"></i> Download</button>
+                    </div>
+                    <div class="link-item">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Apply Online
+                        <button class="apply-btn"><i class="fa-solid fa-up-right-from-square"></i> Apply Now</button>
+                    </div>
+                    <div class="link-item">
+                        <i class="fa-solid fa-globe"></i> Official Website
+                        <button class="site-btn">Visit Site</button>
+                    </div>
+                </section>
+            </section>
+        </main>
+
+        <aside class="sidebar right-sidebar">
+            <div class="eligibility-box">
+                <h3><i class="fa-solid fa-circle-check"></i> Am I Eligible</h3>
+                <p>Check if you meet the age criteria for this post.</p>
+                <form>
+                    <label>DATE OF BIRTH</label>
+                    <input type="text" placeholder="dd-mm-yyyy" class="date-input">
+                    <i class="fa-regular fa-calendar-days calendar-icon"></i>
+                    
+                    <label>CATEGORY</label>
+                    <select>
+                        <option>General (18-33)</option>
+                        <option>OBC (18-36)</option>
+                        <option>SC/ST (18-38)</option>
+                    </select>
+
+                    <button type="submit" class="check-eligibility-btn">Check Eligibility</button>
+                </form>
+            </div>
+
+            <div class="latest-updates-box">
+                <h3>Latest Updates</h3>
+                <ul>
+                    <li>
+                        <span class="tag admit-card">Admit Card</span>
+                        <p>SSC JHT Paper-II Admit Card 2025 Out</p>
+                    </li>
+                    <li>
+                        <span class="tag result">Result</span>
+                        <p>IBPS PO Mains Result Declared Check Now</p>
+                    </li>
+                    <li>
+                        <span class="tag job">Job</span>
+                        <p>UP Police Constable Recruitment 2025 Apply</p>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p><strong>JobPortal</strong> Your #1 source for Government Jobs & Exams.</p>
+            <nav class="footer-nav">
+                <a href="#">About</a>
+                <a href="#">Privacy</a>
+                <a href="#">Contact</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
